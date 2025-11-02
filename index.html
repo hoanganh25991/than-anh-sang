@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thần Ánh Sáng - Chiến Binh Huyền Thoại</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="hud">
+            <div class="hud-section">
+                <h2>⚡ THẦN ÁNH SÁNG ⚡</h2>
+                <div class="stats">
+                    <div class="stat-bar">
+                        <label>HP:</label>
+                        <div class="bar health-bar">
+                            <div id="health" class="bar-fill"></div>
+                            <span id="health-text">100/100</span>
+                        </div>
+                    </div>
+                    <div class="stat-bar">
+                        <label>MP:</label>
+                        <div class="bar energy-bar">
+                            <div id="energy" class="bar-fill"></div>
+                            <span id="energy-text">100/100</span>
+                        </div>
+                    </div>
+                    <div class="score-info">
+                        <div>Lv: <span id="level">1</span></div>
+                        <div>Điểm: <span id="score">0</span></div>
+                        <div>Tiêu diệt: <span id="enemies-killed">0</span></div>
+                        <div>Sóng: <span id="wave">1</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="toggle-controls" class="toggle-btn">📖 </button>
+            
+            <div class="controls-info" id="controls-info">
+                <h3>🎮 ĐIỀU KHIỂN</h3>
+                <div><strong>Di chuyển:</strong> WASD hoặc phím mũi tên ⬆️⬇️⬅️➡️</div>
+                <div><strong>Đánh thường:</strong> Click chuột trái / Phím F</div>
+                <div><strong>Kỹ năng:</strong> Q, W, E, R</div>
+            </div>
+            <div class="skills-panel-bottom">
+                <div class="skill-grid">
+                    <div class="skill-card" data-skill="1">
+                        <div class="skill-icon">🌟</div>
+                        <div class="skill-cooldown" id="cooldown-1"></div>
+                        <div class="skill-key">Q</div>
+                    </div>
+                    <div class="skill-card" data-skill="2">
+                        <div class="skill-icon">⚡</div>
+                        <div class="skill-cooldown" id="cooldown-2"></div>
+                        <div class="skill-key">W</div>
+                    </div>
+                    <div class="skill-card" data-skill="3">
+                        <div class="skill-icon">💥</div>
+                        <div class="skill-cooldown" id="cooldown-3"></div>
+                        <div class="skill-key">E</div>
+                    </div>
+                    <div class="skill-card" data-skill="4">
+                        <div class="skill-icon">🔆</div>
+                        <div class="skill-cooldown" id="cooldown-4"></div>
+                        <div class="skill-key">R</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Controls -->
+            <div class="mobile-controls">
+                <!-- Movement Joystick (Left) -->
+                <div class="joystick-container">
+                    <div class="joystick-base">
+                        <div class="joystick-stick" id="joystick"></div>
+                    </div>
+                </div>
+                
+                <!-- Skills Diamond Pattern (Right) -->
+                <div class="skills-diamond">
+                    <!-- Center: Normal Attack (Larger) -->
+                    <button class="mobile-skill center" id="mobile-attack">
+                        <span class="skill-icon">⚔️</span>
+                    </button>
+                    
+                    <!-- Top: Q -->
+                    <button class="mobile-skill top" data-skill="1">
+                        <span class="skill-icon">🌟</span>
+                        <span class="skill-cooldown-mobile" id="mobile-cooldown-1"></span>
+                    </button>
+                    
+                    <!-- Left: W -->
+                    <button class="mobile-skill left" data-skill="2">
+                        <span class="skill-icon">⚡</span>
+                        <span class="skill-cooldown-mobile" id="mobile-cooldown-2"></span>
+                    </button>
+                    
+                    <!-- Right: E -->
+                    <button class="mobile-skill right" data-skill="3">
+                        <span class="skill-icon">💥</span>
+                        <span class="skill-cooldown-mobile" id="mobile-cooldown-3"></span>
+                    </button>
+                    
+                    <!-- Bottom: R -->
+                    <button class="mobile-skill bottom" data-skill="4">
+                        <span class="skill-icon">🔆</span>
+                        <span class="skill-cooldown-mobile" id="mobile-cooldown-4"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="start-screen">
+            <div class="start-box">
+                <h1 class="start-title">THẦN ÁNH SÁNG MÃI ĐỈNH</h1>
+                <button id="start-btn" class="start-button">BẮT ĐẦU</button>
+            </div>
+        </div>
+        
+        <div id="level-up-notification" class="hidden">
+            <div class="level-up-content">
+                <h1 class="level-up-text">TĂNG CẤP</h1>
+            </div>
+        </div>
+        
+        <div id="game-over" class="hidden">
+            <h1>THUA CUỘC</h1>
+            <p>Điểm của bạn: <span id="final-score">0</span></p>
+            <p>Quân địch tiêu diệt: <span id="final-kills">0</span></p>
+            <button id="restart-btn">CHƠI LẠI</button>
+        </div>
+        
+        <canvas id="game-canvas"></canvas>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
